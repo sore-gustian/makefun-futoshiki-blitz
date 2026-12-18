@@ -38,10 +38,12 @@ def propagate(dom, stack, peers, below, above, ineq):
     Returns False on a wiped-out cell.
     """
     in_queue = bytearray(len(dom))
+    push = stack.append
+    pop = stack.pop
     for i in stack:
         in_queue[i] = 1
     while stack:
-        i = stack.pop()
+        i = pop()
         in_queue[i] = 0
         d = dom[i]
         if d == 0:
@@ -55,7 +57,7 @@ def propagate(dom, stack, peers, below, above, ineq):
                     dom[p] = nd
                     if not in_queue[p]:
                         in_queue[p] = 1
-                        stack.append(p)
+                        push(p)
         for j, i_is_smaller in ineq[i]:
             dj = dom[j]
             if i_is_smaller:
@@ -70,13 +72,13 @@ def propagate(dom, stack, peers, below, above, ineq):
                 dom[j] = nd_j
                 if not in_queue[j]:
                     in_queue[j] = 1
-                    stack.append(j)
+                    push(j)
             if nd_i != d:
                 dom[i] = nd_i
                 d = nd_i
                 if not in_queue[i]:
                     in_queue[i] = 1
-                    stack.append(i)
+                    push(i)
     return True
 
 
